@@ -27,17 +27,9 @@ Species: lowland anoa (*Bubalus depressicornis*), Sulawesi babirusa (*Babyrousa 
 | `requirements.txt` | Python packages and versions |
 
 ## Dataset
-The image files are not redistributed because each image keeps the license of its original source. All images can be retrieved from the source URLs in `image_metadata.xlsx`. To rerun the notebook, place the images in one Google Drive folder with one subfolder per species:
+The images are not included in this repository because each image keeps the license of its original source. The source URL, photographer, and license of every image are listed in `image_metadata.xlsx`.
 
-```
-DATASET SPESIES MAMALIA ENDEMIK SULAWESI/
-├── Anoa Dataran Rendah/
-├── Babirusa/
-├── Kuskus Beruang/
-├── Monyet Yaki/
-├── Tarsius spectrumgurskyae/
-└── Tupai Kerdil/
-```
+To rerun the notebook, download the images into one Google Drive folder with six subfolders named Anoa Dataran Rendah, Babirusa, Kuskus Beruang, Monyet Yaki, Tarsius spectrumgurskyae, and Tupai Kerdil.
 
 ## How to run
 1. Open the notebook in Google Colab and select a GPU runtime (Tesla T4 was used).
