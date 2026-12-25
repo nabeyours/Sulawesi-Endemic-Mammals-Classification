@@ -14,7 +14,7 @@ We fine-tuned ConvNeXt V2-Tiny, DINOv3 ViT-S/16 and MobileNetV4-Conv-Medium on 4
 | `Morphological Similarity and Misclassification_Paper Final Project SML Kelompok 7.pdf` | Paper |
 | `image_metadata.xlsx` | File name, species, source URL, photographer and license for each image (Sheet5) |
 | `split_fold0.csv` to `split_fold4.csv` | Train, validation and test assignment for each fold |
-| `RESULTS.zip` | Result tables (.csv) and Fig. 1 to 3 |
+| `RESULTS.zip` | `summary/` folder with result tables (.csv) and Fig. 1 to 3 |
 | `requirements.txt` | Python packages |
 | `LICENSE` | MIT License for the code |
 
@@ -34,7 +34,7 @@ Splits, predictions, checkpoints and result tables are saved to `splits_5fold/` 
 
 ## Where each result comes from
 
-| Paper item | Notebook section | File in `RESULTS.zip` |
+| Paper item | Notebook section | File in `RESULTS.zip` (`summary/` folder) |
 |---|---|---|
 | Table VI, VII, D.I, D.II | RQ1 | `table_overall.csv`, `table_per_class_f1.csv`, `table_mcnemar.csv`, `metrics_per_fold.csv` |
 | Table VIII, IX, D.III, D.IV | RQ2 & RQ3 | `pair_errors.csv`, `rq3_mantel.csv`, `rq3_sensitivity.csv`, `rq3_partial_mantel.csv` |
