@@ -1,50 +1,57 @@
 # Morphological Similarity and Misclassification in Deep Learning Classification of Six Endemic Sulawesi Mammals
 
-Final project for the Statistical Machine Learning course (Class C, Group 7), Department of Statistics, Institut Teknologi Sepuluh Nopember (ITS), 2026.
+Final project for Statistical Machine Learning (Class C, Group 7), Department of Statistics, ITS, 2026. Lecturer: Muhamad Syukron.
 
-**Lecturer:** Muhamad Syukron
+Group members: Nadia Shafa Rizki Meitaputri (5003241080), Nabila Syahrani (5003241161), Agnita Safitri (5003241179), Natalie Syalomita Br Manjorang (5003241182).
 
-**Authors:**
-| Name | NRP |
+We fine-tuned ConvNeXt V2-Tiny, DINOv3 ViT-S/16 and MobileNetV4-Conv-Medium on 493 photos of six endemic Sulawesi mammals, with ResNet-50 and zero-shot BioCLIP 2 as baselines, and checked whether species that look more alike are also confused more often. All models were evaluated with stratified group 5-fold cross-validation (grouped by photographer), so each image is tested once.
+
+## Files
+
+| File | Contents |
 |---|---|
-| Nadia Shafa Rizki Meitaputri | 5003241080 |
-| Nabila Syahrani | 5003241161 |
-| Agnita Safitri | 5003241179 |
-| Natalie Syalomita Br Manjorang | 5003241182 |
+| `FP_SML_SULAWESI_MAMMALS_KELOMPOK_7.ipynb` | Colab notebook with all code and outputs |
+| `Morphological Similarity and Misclassification_Paper Final Project SML Kelompok 7.pdf` | Paper |
+| `image_metadata.xlsx` | File name, species, source URL, photographer and license for each image (Sheet5) |
+| `split_fold0.csv` to `split_fold4.csv` | Train, validation and test assignment for each fold |
+| `RESULTS.zip` | Result tables (.csv) and Fig. 1 to 3 |
+| `requirements.txt` | Python packages |
+| `LICENSE` | MIT License for the code |
 
-## Overview
-This study tests whether morphological similarity between species predicts which species pairs a deep learning classifier confuses. ConvNeXt V2-Tiny, DINOv3 ViT-S/16, and MobileNetV4-Conv-Medium were fine-tuned on 493 images of six endemic Sulawesi mammals, with ResNet-50 and zero-shot BioCLIP 2 as baselines. The models were evaluated with stratified group 5-fold cross-validation (grouped by photographer), so every image was tested exactly once.
+## Data
 
-Species: lowland anoa (*Bubalus depressicornis*), Sulawesi babirusa (*Babyrousa celebensis*), bear cuscus (*Ailurops ursinus*), Celebes crested macaque (*Macaca nigra*), Celebes dwarf squirrel (*Prosciurillus murinus*), and Gursky's spectral tarsier (*Tarsius spectrumgurskyae*).
-
-## Repository contents
-| File | Description |
-|---|---|
-| `FP_SML_SULAWESI_MAMMALS_KELOMPOK_7.ipynb` | Full Colab notebook with outputs: data loading, 5-fold split, training, BioCLIP 2 zero-shot, RQ1–RQ3 analyses, Grad-CAM, and figures |
-| `image_metadata.xlsx` | Metadata for all 493 images (Sheet5): file name, species, source URL, license, photographer |
-| `split_fold0.csv` – `split_fold4.csv` | Train/validation/test assignment of every image for each fold |
-| `RESULTS.zip` | Summary results (overall metrics, McNemar tests, per-class F1, confusion matrices, pairwise error rates, Mantel and sensitivity tests, Grad-CAM quantification) and Fig. 1–3 |
-| `requirements.txt` | Python packages and versions |
-
-## Dataset
-The images are not included in this repository because each image keeps the license of its original source. The source URL, photographer, and license of every image are listed in `image_metadata.xlsx`.
-
-To rerun the notebook, download the images into one Google Drive folder with six subfolders named Anoa Dataran Rendah, Babirusa, Kuskus Beruang, Monyet Yaki, Tarsius spectrumgurskyae, and Tupai Kerdil.
+The images are not included in this repository. They were collected from iNaturalist, Wikimedia Commons, GBIF, Flickr, EOL and Google Images, and only images under Creative Commons licenses or in the public domain were kept. Each image keeps its original license, which is listed in `image_metadata.xlsx` together with its source URL.
 
 ## How to run
-1. Open the notebook in Google Colab and select a GPU runtime (Tesla T4 was used).
-2. Set `DRIVE_DIR` to the dataset folder in your Google Drive.
-3. Run all cells in order. The split files, predictions, checkpoints, and summary tables are saved to `splits_5fold/` and `results_5fold/` inside `DRIVE_DIR`.
 
-Total training time was about 0.85 GPU-hours, including the learning-rate search.
+The notebook was written for Google Colab with a GPU runtime.
 
-## Main results
-| Model | Accuracy | Macro-F1 |
+1. Download the images from the URLs in `image_metadata.xlsx` and put them in one Google Drive folder, with one subfolder per species: Anoa Dataran Rendah, Babirusa, Kuskus Beruang, Monyet Yaki, Tarsius spectrumgurskyae and Tupai Kerdil.
+2. Open the notebook in Colab and change `DRIVE_DIR` to that folder.
+3. Run the cells from top to bottom. Later cells use variables and files from earlier ones.
+
+Splits, predictions, checkpoints and result tables are saved to `splits_5fold/` and `results_5fold/` inside `DRIVE_DIR`.
+
+## Where each result comes from
+
+| Paper item | Notebook section | File in `RESULTS.zip` |
 |---|---|---|
-| ConvNeXt V2-Tiny | 0.953 ± 0.011 | 0.945 ± 0.014 |
-| DINOv3 ViT-S/16 | 0.918 ± 0.014 | 0.901 ± 0.016 |
-| MobileNetV4-Conv-Medium | 0.851 ± 0.050 | 0.827 ± 0.056 |
-| ResNet-50 (baseline) | 0.923 ± 0.033 | 0.905 ± 0.039 |
-| BioCLIP 2 zero-shot (reference) | 0.960 ± 0.025 | 0.953 ± 0.028 |
+| Table VI, VII, D.I, D.II | RQ1 | `table_overall.csv`, `table_per_class_f1.csv`, `table_mcnemar.csv`, `metrics_per_fold.csv` |
+| Table VIII, IX, D.III, D.IV | RQ2 & RQ3 | `pair_errors.csv`, `rq3_mantel.csv`, `rq3_sensitivity.csv`, `rq3_partial_mantel.csv` |
+| Fig. 2 | Grad-CAM (Fig. 3) & Confusion Matrix (Fig. 2) | `Fig2_confusion_matrices.png`, `cm_*.csv` |
+| Fig. 3 and Grad-CAM numbers (Section IV-G) | Grad-CAM (Fig. 3) & Confusion Matrix (Fig. 2) | `Fig3_gradcam.png`, `gradcam_in_box.csv` |
 
-Morphological similarity was positively correlated with misclassification rates across 15 species pairs for all three main architectures (Spearman ρ = 0.650–0.766, exact Mantel test, Holm-adjusted p = 0.004–0.006).
+Fig. 1 was drawn separately and is not produced by the notebook.
+
+## Settings
+
+| Setting | Value |
+|---|---|
+| Fold split seed | 42 |
+| Training seeds | 0 to 4 (one per fold) |
+| Learning rate grid | 3e-4, 1e-4, 3e-5, 1e-5 (linear probe: 3e-3, 1e-3, 3e-4), chosen on fold 0 |
+| Bootstrap resamples | 1,000 |
+| Hardware | Google Colab, NVIDIA Tesla T4 |
+| Training time | about 0.85 GPU-hours, including the learning rate search |
+
+Results may differ slightly across hardware and library versions.
